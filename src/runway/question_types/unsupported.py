@@ -62,6 +62,7 @@ HUMANIZED_TYPES = frozenset(
         "multiple_choice_with_other",
         "numerical",
         "numerical_range",
+        "random",
         "rank",
         "survey_message",
         "top_k",
@@ -74,8 +75,8 @@ HUMANIZED_TYPES = frozenset(
 # would suggest the survey displays something it does not. Interview questions
 # use it as internal instruction for the interviewer: the question *is* put to a
 # respondent, just not in those words. The other questions whose text nobody
-# reads -- compute, image generation, AI detection, thinking -- are not put to
-# a respondent at all, and never reach this module; see ``background``.
+# reads -- compute, image generation, AI detection, random, thinking -- are not
+# put to a respondent at all, and never reach this module; see ``background``.
 HIDDEN_TEXT_TYPES = frozenset({"interview"})
 
 

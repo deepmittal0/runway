@@ -130,8 +130,8 @@ mixed_survey.json  -  7 items
 Four outcomes, and they mean different things:
 
 - `drawn` — the real control; the preview is accurate.
-- `automatic` — `compute`, `detect_ai`, `image_generation`, or any type
-  wrapped by `thinking_question()`. Nobody is ever asked it; nothing is missing.
+- `automatic` — `compute`, `detect_ai`, `image_generation`, `random`, or any
+  type wrapped by `thinking_question()`. Nobody is ever asked it; nothing is missing.
 - `note` — a type a human survey supports but runway hasn't transcribed yet.
   The survey is fine; the tool is behind.
 - `warning` — nothing a respondent could be served: a type with no
@@ -348,12 +348,12 @@ survey can be checked meanwhile.
 | `demand`              | — not yet       |     | `multiple_choice_with_other` | **✅ available** |
 | `detect_ai`           | **✅ automatic** |     | `numerical`                  | **✅ available** |
 | `dict`                | — not yet       |     | `numerical_range`            | **✅ available** |
-| `distribution`        | — not yet       |     | `rank`                       | — not yet       |
-| `dropdown`            | — not yet       |     | `survey_message`             | **✅ available** |
-| `edit`                | — not yet       |     | `top_k`                      | — not yet       |
-| `email`               | **✅ available** |     | `url`                        | **✅ available** |
-| `file_upload`         | — not yet       |     | `yes_no`                     | **✅ available** |
-| `free_text`           | **✅ available** |     |                              |                 |
+| `distribution`        | — not yet       |     | `random`                     | **✅ automatic** |
+| `dropdown`            | — not yet       |     | `rank`                       | — not yet       |
+| `edit`                | — not yet       |     | `survey_message`             | **✅ available** |
+| `email`               | **✅ available** |     | `top_k`                      | — not yet       |
+| `file_upload`         | — not yet       |     | `url`                        | **✅ available** |
+| `free_text`           | **✅ available** |     | `yes_no`                     | **✅ available** |
 
 
 Four results are worth expecting: `checkbox` draws a **Select all** row nothing
@@ -368,11 +368,12 @@ A type **outside** this table — `extract`, for instance — cannot be shown to
 respondent at all, so its page carries a warning rather than a note: what needs
 changing is the survey.
 
-`compute`, `detect_ai`, `image_generation` and anything wrapped by
-`thinking_question()` are marked *automatic* — the survey answers them itself and no respondent ever sees
-them. Their pages still show the question's text, since a prompt for a model is
-the one part of one of these that can be wrong; the notice under it says who
-answers. `examples/background_survey.json` has all three.
+`compute`, `detect_ai`, `image_generation`, `random` and anything wrapped by
+`thinking_question()` are marked *automatic* — the survey answers them itself
+and no respondent ever sees them. Their pages still show the question's text,
+since a prompt for a model is the one part of one of these that can be wrong;
+the notice under it says who answers. `examples/background_survey.json` has a
+`compute`, an `image_generation` and a thinking question.
 
 `survey_message` is the one type drawn with **no control at all**, and that is
 the whole page rather than a gap in it: a message is text a respondent reads and

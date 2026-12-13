@@ -3,8 +3,9 @@
 Some survey items are answered without anyone being asked. A ``compute``
 question is evaluated on the server, an ``image_generation`` question is sent to
 an image model, a ``detect_ai`` question sends its text to an AI-text
-detector, and a question of *any* type can be wrapped by EDSL's
-``thinking_question()`` to be answered by its own model rather than by a person.
+detector, a ``random`` question is answered with a number the server draws, and
+a question of *any* type can be wrapped by EDSL's ``thinking_question()`` to be
+answered by its own model rather than by a person.
 The survey navigator runs all of these between pages and advances straight past
 them -- it asks whether a question is thinking-wrapped or an instance of one of
 the background types, which is the test this module mirrors -- so a page for one
@@ -43,7 +44,7 @@ TEMPLATE = "questions/background.html"
 ICON_CLASS = "mt-0.5 size-4 shrink-0 text-blue-600"
 
 # Question types that are always run in the background, whatever else they say.
-BACKGROUND_TYPES = frozenset({"compute", "detect_ai", "image_generation"})
+BACKGROUND_TYPES = frozenset({"compute", "detect_ai", "image_generation", "random"})
 
 # What ``thinking_question()`` leaves behind in ``to_dict()``. The system prompt
 # is not a reliable marker -- it defaults to the empty string -- so the model is
@@ -57,6 +58,7 @@ REASONS = {
     "compute": "Its answer is computed on the server from the answers before it.",
     "image_generation": "An image model generates its answer on the server.",
     "detect_ai": "An AI-text detector scores its text on the server.",
+    "random": "Its answer is a random number between 0 and 1, drawn on the server.",
     "thinking": (
         "A model answers it on the server, using the model and system prompt "
         "carried on the question rather than the survey's."
