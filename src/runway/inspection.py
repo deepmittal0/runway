@@ -11,9 +11,9 @@ news:
 ``drawn``
     A control is transcribed for this type. The preview is the real thing.
 ``automatic``
-    Nobody is ever asked it -- compute, image generation, or any type wrapped
-    by ``thinking_question()``. Nothing is missing; there is no control because
-    there is no respondent.
+    Nobody is ever asked it -- compute, AI detection, image generation, random,
+    or any type wrapped by ``thinking_question()``. Nothing is missing; there is
+    no control because there is no respondent.
 ``note``
     A human survey can be configured for this type, but no control is
     transcribed here yet. The preview is behind; the survey is fine.

@@ -119,6 +119,23 @@ def test_a_detect_ai_question_is_answered_without_a_respondent():
     assert "Not supported in human surveys" not in html
 
 
+def test_a_random_question_is_answered_without_a_respondent():
+    # The server draws the number, so its page gets the background notice
+    # rather than the "not supported in human surveys" warning.
+    question = {
+        "question_name": "coin",
+        "question_type": "random",
+        "question_text": "Random number generator",
+    }
+    assert background.kind_of(question) == "random"
+    html = render_question(question)
+    assert NOTICE in html
+    assert "random number between 0 and 1" in html
+    assert "Random number generator" in html
+    assert "No preview is available" not in html
+    assert "Not supported in human surveys" not in html
+
+
 def test_the_notice_is_neither_the_note_nor_the_warning():
     # Three situations, three notices. "No preview yet" would be wrong (there
     # is nothing to preview) and so would "not supported in human surveys" (it

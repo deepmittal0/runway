@@ -739,10 +739,11 @@ list markers and a heading size again.
 
 ### Questions answered without a respondent
 
-`compute`, `detect_ai` and `image_generation` are marked *automatic* because
-nobody is ever asked them: between pages the survey evaluates a `compute`
-question, sends a `detect_ai` question's text to an AI-text detector, and sends
-an `image_generation` prompt to an image model, then advances past all three.
+`compute`, `detect_ai`, `image_generation` and `random` are marked *automatic*
+because nobody is ever asked them: between pages the survey evaluates a `compute`
+question, sends a `detect_ai` question's text to an AI-text detector, sends an
+`image_generation` prompt to an image model, and draws a number between 0 and 1
+for a `random` question, then advances past all four.
 The same is true of a question of **any** type wrapped by `thinking_question()`,
 which answers it with its own model and system prompt. All of these are run by the survey navigator, and their pages carry a
 third notice saying so — neither "no preview yet" nor "not supported", since
@@ -934,7 +935,7 @@ runway/
     │   ├── list.py               list — an instruction and a textarea
     │   ├── survey_message.py     survey_message — text, and no control at all
     │   ├── values.py             how a question's own values are spelled
-    │   ├── background.py         compute/detect_ai/image_generation/thinking: never shown
+    │   ├── background.py         compute/detect_ai/image_generation/random/thinking: never shown
     │   └── unsupported.py        the stand-in: a note, or a warning
     ├── templates/
     │   ├── page.html             document shell + toolbar script
