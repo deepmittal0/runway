@@ -1,0 +1,94 @@
+{# Transcription of the reference implementation's side by side question: one
+   card per row below `md`, a table from `md` up, both emitted and the
+   breakpoint picking one, as matrix's pair is.
+
+   A cell is the same in both views, so it is one include,
+   `_side_by_side_cell.html`, handed the view it sits in and its row and column
+   indices. Indices rather than text name every radio group, for matrix's
+   reason: a row piped from a file reads `<see file dog>`.
+
+   A blank column label draws nothing: no heading in a card, an empty header
+   cell in the table.
+
+   Class strings are inline so this file diffs against the reference side by
+   side and the stylesheet build sees them. The empty-comment separator lines
+   suppress whitespace JSX discards.
+
+   (Do not write a literal whitespace-control comment inside a comment like this
+   one -- Jinja comments do not nest.) #}
+<div class="edsl-question edsl-side-by-side-question mb-6">
+{#- -#}
+{% include "questions/_question_text.html" %}
+{#- -#}
+{# The wrapper takes focus when a submit finds a problem, because a control in
+   the hidden view cannot. #}
+<div tabindex="-1" class="edsl-side-by-side-views pt-7 focus:outline-none">
+{#- -#}
+<div class="edsl-side-by-side-stack-view space-y-4 md:hidden">
+{#- -#}
+{%- for item in items %}
+{%- set r = loop.index0 %}
+<div class="edsl-side-by-side-card rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+{#- -#}
+<div class="edsl-side-by-side-card-item text-base font-medium text-gray-900 dark:text-white">{% with label_html = item.label_html, blocks = item.blocks %}{% include "questions/_option_label.html" %}{% endwith %}</div>
+{#- -#}
+{%- for column in columns %}
+<div class="mt-4">
+{#- -#}
+{%- if column.label %}
+<div class="edsl-side-by-side-card-column mb-2 text-sm text-gray-700 dark:text-gray-300">{% with label_html = column.label_html, blocks = none %}{% include "questions/_option_label.html" %}{% endwith %}</div>
+{#- -#}
+{%- endif %}
+{% with view = "stack", row = r, col = loop.index0, cell_item = item, cell_column = column %}{% include "questions/_side_by_side_cell.html" %}{% endwith %}
+{#- -#}
+</div>
+{%- endfor %}
+</div>
+{%- endfor %}
+</div>
+{#- -#}
+<div class="edsl-side-by-side-table-view hidden overflow-x-auto md:block">
+{#- -#}
+{# Separate borders, as matrix's table: a collapsed one would slide out from
+   under the sticky row labels on a sideways scroll. #}
+<table class="edsl-side-by-side-table w-full border-separate border-spacing-0">
+{#- -#}
+<thead>
+{#- -#}
+<tr class="edsl-side-by-side-header-row">
+{#- -#}
+<td class="sticky left-0 z-10 border-b border-r border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900"></td>
+{#- -#}
+{%- for column in columns %}
+<th scope="col" class="border-b border-gray-200 px-4 py-3 text-left align-bottom text-sm font-normal text-gray-900 dark:border-gray-700 dark:text-white">{% if column.label %}{% with label_html = column.label_html, blocks = none %}{% include "questions/_option_label.html" %}{% endwith %}{% endif %}</th>
+{%- endfor %}
+</tr>
+{#- -#}
+</thead>
+{#- -#}
+<tbody>
+{#- -#}
+{%- for item in items %}
+{%- set r = loop.index0 %}
+<tr class="edsl-side-by-side-row">
+{#- -#}
+<th scope="row" class="edsl-side-by-side-label-cell sticky left-0 z-10 border-b border-r border-gray-200 bg-white px-4 py-4 text-left align-top text-sm font-normal text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white">{% with label_html = item.label_html, blocks = item.blocks %}{% include "questions/_option_label.html" %}{% endwith %}</th>
+{#- -#}
+{%- for column in columns %}
+<td class="edsl-side-by-side-cell min-w-[9rem] border-b border-gray-200 px-4 py-3 align-top text-sm dark:border-gray-700">
+{#- -#}
+{% with view = "table", row = r, col = loop.index0, cell_item = item, cell_column = column %}{% include "questions/_side_by_side_cell.html" %}{% endwith %}
+{#- -#}
+</td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</tbody>
+{#- -#}
+</table>
+{#- -#}
+</div>
+{#- -#}
+</div>
+{#- -#}
+</div>

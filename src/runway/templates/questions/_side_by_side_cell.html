@@ -1,0 +1,69 @@
+{# Transcription of the reference implementation's side by side cell: its
+   column's control, then the cell's error slot, which is empty in a preview.
+
+   Callers pass `view` (`stack` or `table`), `row` and `col` (indices),
+   `cell_item` and `cell_column`. The name is unique to the cell and to its
+   view, because the two views are both in the page and one radio name is one
+   group. The screen-reader label joins the row and the column, and a field's
+   adds the field, each left out when blank.
+
+   A dropdown opens on its "Select..." entry, which is what React marks
+   `selected` for an unanswered controlled select. Every control is unanswered,
+   as everywhere in a preview.
+
+   Class strings are inline so this file diffs against the reference and the
+   stylesheet build sees them. The empty-comment separator lines suppress
+   whitespace JSX discards. #}
+{% set name = question_name ~ "_" ~ view ~ "_" ~ row ~ "_" ~ col %}
+{% set label = [cell_item.text, cell_column.label] | select | join(", ") %}
+{#- -#}
+<div>
+{#- -#}
+{%- if cell_column.kind in ("radio", "checkbox") %}
+<div role="{{ 'group' if cell_column.kind == 'checkbox' else 'radiogroup' }}" aria-label="{{ label }}" class="edsl-options space-y-1">
+{#- -#}
+{%- for option in cell_column.options %}
+<label class="edsl-option flex items-center">
+{#- -#}
+{%- if cell_column.kind == "checkbox" %}
+{% with control_class = "h-4 w-4", input_name = name, input_value = option.value %}{% include "questions/_checkbox_input.html" %}{% endwith %}
+{%- else %}
+{% with control_class = "h-4 w-4", input_name = name, input_value = option.value %}{% include "questions/_radio_input.html" %}{% endwith %}
+{%- endif %}
+{#- -#}
+<span class="edsl-option-label ml-2 min-w-0 py-1">{% with label_html = option.label_html, blocks = none, compact = true %}{% include "questions/_option_label.html" %}{% endwith %}</span>
+{#- -#}
+</label>
+{%- endfor %}
+</div>
+{#- -#}
+{%- elif cell_column.kind == "dropdown" %}
+<select aria-label="{{ label }}" class="edsl-select w-full px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-400 dark:border-gray-600 rounded-md focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring">
+{#- -#}
+<option value="" selected="">Select...</option>
+{#- -#}
+{%- for option in cell_column.options %}
+<option value="{{ option.value }}">{{ option.value }}</option>
+{%- endfor %}
+</select>
+{#- -#}
+{%- else %}
+<div class="space-y-2">
+{#- -#}
+{%- for field in cell_column.fields %}
+<label class="block">
+{#- -#}
+{%- if field.label %}
+<span class="edsl-side-by-side-field-label mb-1 block text-sm text-gray-700 dark:text-gray-300">{{ field.label }}</span>
+{#- -#}
+{%- endif %}
+<input aria-label="{{ [label, field.label] | select | join(', ') }}" type="{{ cell_column.kind }}"{% if cell_column.kind == "number" %} step="any"{% endif %} class="edsl-input w-full p-2 border border-gray-400 dark:border-gray-600 rounded-md focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring" value=""/>
+{#- -#}
+</label>
+{%- endfor %}
+</div>
+{#- -#}
+{%- endif %}
+<div id="{{ name }}_error"></div>
+{#- -#}
+</div>

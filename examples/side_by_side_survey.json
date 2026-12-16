@@ -1,0 +1,153 @@
+{
+  "questions": [
+    {
+      "question_name": "activities",
+      "question_text": "Tell us about each activity you did last week.",
+      "question_items": [
+        "Walking",
+        "Cycling",
+        "Swimming"
+      ],
+      "question_columns": [
+        {
+          "key": "frequency",
+          "label": "How often?",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Daily",
+            "Weekly",
+            "Less often"
+          ]
+        },
+        {
+          "key": "place",
+          "label": "Where, usually?",
+          "kind": "dropdown",
+          "options": [
+            "Park",
+            "Street",
+            "Gym or pool",
+            "Somewhere else"
+          ]
+        },
+        {
+          "key": "reasons",
+          "label": "Why do you do it?",
+          "kind": "checkbox",
+          "options": [
+            "Health",
+            "Fun",
+            "To get somewhere"
+          ]
+        },
+        {
+          "key": "company",
+          "label": "Anything to add?",
+          "kind": "text",
+          "fields": [
+            {
+              "key": "who",
+              "label": "Who's with you"
+            },
+            {
+              "key": "note",
+              "label": "Notes"
+            }
+          ]
+        },
+        {
+          "key": "outing",
+          "label": "Typical outing",
+          "kind": "number",
+          "fields": [
+            {
+              "key": "km",
+              "label": "Kilometers"
+            },
+            {
+              "key": "minutes",
+              "label": "Minutes"
+            }
+          ]
+        }
+      ],
+      "question_type": "side_by_side",
+      "edsl_version": "1.0.8.dev1",
+      "edsl_class_name": "QuestionBase"
+    },
+    {
+      "question_name": "visits",
+      "question_text": "How many hours did each visit last, and did you enjoy it?",
+      "question_items": [
+        "First visit",
+        "Second visit"
+      ],
+      "question_columns": [
+        {
+          "key": "hours",
+          "label": "",
+          "kind": "number",
+          "required": true,
+          "fields": [
+            {
+              "key": "h",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "key": "enjoyed",
+          "label": "Enjoyed it?",
+          "kind": "radio",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ],
+      "question_type": "side_by_side",
+      "edsl_version": "1.0.8.dev1",
+      "edsl_class_name": "QuestionBase"
+    }
+  ],
+  "memory_plan": {
+    "survey_question_names": [
+      "activities",
+      "visits"
+    ],
+    "survey_question_texts": [
+      "Tell us about each activity you did last week.",
+      "How many hours did each visit last, and did you enjoy it?"
+    ],
+    "data": {}
+  },
+  "rule_collection": {
+    "question_name_to_index": {
+      "activities": 0,
+      "visits": 1
+    },
+    "rules": [
+      {
+        "current_q": 0,
+        "expression": "True",
+        "next_q": 1,
+        "priority": -1,
+        "before_rule": false,
+        "question_name_to_index": {}
+      },
+      {
+        "current_q": 1,
+        "expression": "True",
+        "next_q": 2,
+        "priority": -1,
+        "before_rule": false,
+        "question_name_to_index": {}
+      }
+    ],
+    "num_questions": 2
+  },
+  "question_groups": {},
+  "edsl_version": "1.0.8.dev1",
+  "edsl_class_name": "Survey"
+}

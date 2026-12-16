@@ -1803,5 +1803,119 @@
   },
   "theme_variables": {
     "kind": "theme_variables"
+  },
+  "side_by_side_kinds": {
+    "kind": "controlled_question",
+    "component": "ControlledSideBySideQuestion",
+    "question": {
+      "question_name": "activities",
+      "question_type": "side_by_side",
+      "question_text": "Tell us about each activity.",
+      "question_items": [
+        "Walking",
+        "Couldn't say"
+      ],
+      "question_columns": [
+        {
+          "key": "frequency",
+          "label": "How often?",
+          "kind": "radio",
+          "options": [
+            "Daily",
+            "Weekly",
+            "Couldn't say"
+          ],
+          "required": true
+        },
+        {
+          "key": "place",
+          "label": "Where?",
+          "kind": "dropdown",
+          "options": [
+            "Park",
+            "Street",
+            "Couldn't say"
+          ]
+        },
+        {
+          "key": "reasons",
+          "label": "Why?",
+          "kind": "checkbox",
+          "options": [
+            "Health",
+            "Fun",
+            "Couldn't say"
+          ]
+        },
+        {
+          "key": "note",
+          "label": "Anything to add?",
+          "kind": "text",
+          "fields": [
+            {
+              "key": "who",
+              "label": "Who's with you"
+            },
+            {
+              "key": "why",
+              "label": "Why then"
+            }
+          ]
+        },
+        {
+          "key": "outing",
+          "label": "Typical outing",
+          "kind": "number",
+          "fields": [
+            {
+              "key": "km",
+              "label": "Kilometers"
+            },
+            {
+              "key": "minutes",
+              "label": "Minutes"
+            }
+          ]
+        }
+      ]
+    },
+    "humanize_schema": null
+  },
+  "side_by_side_unlabelled": {
+    "kind": "controlled_question",
+    "component": "ControlledSideBySideQuestion",
+    "question": {
+      "question_name": "visit",
+      "question_type": "side_by_side",
+      "question_text": "Describe each visit.",
+      "question_items": [
+        "First",
+        "The \"second\" one"
+      ],
+      "question_columns": [
+        {
+          "key": "hours",
+          "label": "",
+          "kind": "number",
+          "fields": [
+            {
+              "key": "h",
+              "label": ""
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "liked",
+          "label": "Liked it?",
+          "kind": "radio",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    },
+    "humanize_schema": null
   }
 }
