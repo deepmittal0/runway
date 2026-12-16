@@ -47,6 +47,7 @@ HUMANIZED_TYPES = frozenset(
         "detect_ai",
         "dict",
         "distribution",
+        "drawing",
         "dropdown",
         "edit",
         "email",
