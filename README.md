@@ -338,23 +338,23 @@ survey can be checked meanwhile.
 
 | question type         | preview         |     | question type                | preview         |
 | --------------------- | --------------- | --- | ---------------------------- | --------------- |
-| `budget`              | — not yet       |     | `interview`                  | — not yet       |
-| `checkbox`            | **✅ available** |     | `likert_five`                | **✅ available** |
-| `checkbox_matrix`     | **✅ available** |     | `linear_scale`               | **✅ available** |
-| `checkbox_with_other` | **✅ available** |     | `list`                       | **✅ available** |
-| `compute`             | **✅ automatic** |     | `matrix`                     | **✅ available** |
-| `date`                | — not yet       |     | `multiple_choice`            | **✅ available** |
-| `date_time`           | — not yet       |     | `multiple_choice_with_other` | **✅ available** |
-| `demand`              | — not yet       |     | `numerical`                  | **✅ available** |
-| `detect_ai`           | **✅ automatic** |     | `numerical_range`            | **✅ available** |
-| `dict`                | — not yet       |     | `random`                     | **✅ automatic** |
-| `distribution`        | — not yet       |     | `rank`                       | — not yet       |
+| `budget`              | — not yet       |     | `image_generation`           | **✅ automatic** |
+| `checkbox`            | **✅ available** |     | `interview`                  | — not yet       |
+| `checkbox_matrix`     | **✅ available** |     | `likert_five`                | **✅ available** |
+| `checkbox_with_other` | **✅ available** |     | `linear_scale`               | **✅ available** |
+| `compute`             | **✅ automatic** |     | `list`                       | **✅ available** |
+| `date`                | — not yet       |     | `matrix`                     | **✅ available** |
+| `date_time`           | — not yet       |     | `multiple_choice`            | **✅ available** |
+| `demand`              | — not yet       |     | `multiple_choice_with_other` | **✅ available** |
+| `detect_ai`           | **✅ automatic** |     | `numerical`                  | **✅ available** |
+| `dict`                | — not yet       |     | `numerical_range`            | **✅ available** |
+| `distribution`        | — not yet       |     | `random`                     | **✅ automatic** |
+| `drawing`             | — not yet       |     | `rank`                       | — not yet       |
 | `dropdown`            | — not yet       |     | `side_by_side`               | **✅ available** |
 | `edit`                | — not yet       |     | `survey_message`             | **✅ available** |
 | `email`               | **✅ available** |     | `top_k`                      | — not yet       |
 | `file_upload`         | — not yet       |     | `url`                        | **✅ available** |
 | `free_text`           | **✅ available** |     | `yes_no`                     | **✅ available** |
-| `image_generation`    | **✅ automatic** |     |                              |                 |
 
 
 Four results are worth expecting: `checkbox` draws a **Select all** row nothing
