@@ -64,6 +64,7 @@ HUMANIZED_TYPES = frozenset(
         "numerical_range",
         "random",
         "rank",
+        "side_by_side",
         "survey_message",
         "top_k",
         "url",

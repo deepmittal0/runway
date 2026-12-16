@@ -10,7 +10,7 @@ font. No browser, no node, no server: a file in, a file out.
 
 **Scope today: the choice family — `multiple_choice`, `likert_five`, `yes_no`
 and `linear_scale` — plus `matrix`, `checkbox_matrix`, `checkbox`, `checkbox_with_other`,
-`numerical`, `numerical_range`, `free_text`, `email`, `url`, `list` and `survey_message`.** Every other type renders a "No preview is
+`numerical`, `numerical_range`, `free_text`, `email`, `url`, `list`, `side_by_side` and `survey_message`.** Every other type renders a "No preview is
 available" notice.
 Types are added one at a time because each is held to byte-for-byte agreement
 with the live survey's own components — see [SPEC.md](SPEC.md).
@@ -141,12 +141,12 @@ Four outcomes, and they mean different things:
 `check` exits 1 on `warning`, and on a file it cannot read. `--json` on
 `check`, `types` and `version`.
 
-## Drawn today (16)
+## Drawn today (17)
 
 `multiple_choice`, `yes_no`, `likert_five`, `linear_scale`, `matrix`,
 `checkbox_matrix`, `checkbox`, `checkbox_with_other`, `multiple_choice_with_other`,
 `numerical`, `numerical_range`, `free_text`, `email`, `url`,
-`list`, `survey_message`. Everything
+`list`, `side_by_side`, `survey_message`. Everything
 else renders a complete page with a note where the control would be — so wording
 and position are still checkable.
 
@@ -338,22 +338,23 @@ survey can be checked meanwhile.
 
 | question type         | preview         |     | question type                | preview         |
 | --------------------- | --------------- | --- | ---------------------------- | --------------- |
-| `budget`              | — not yet       |     | `image_generation`           | **✅ automatic** |
-| `checkbox`            | **✅ available** |     | `interview`                  | — not yet       |
-| `checkbox_matrix`     | **✅ available** |     | `likert_five`                | **✅ available** |
-| `checkbox_with_other` | **✅ available** |     | `linear_scale`               | **✅ available** |
-| `compute`             | **✅ automatic** |     | `list`                       | **✅ available** |
-| `date`                | — not yet       |     | `matrix`                     | **✅ available** |
-| `date_time`           | — not yet       |     | `multiple_choice`            | **✅ available** |
-| `demand`              | — not yet       |     | `multiple_choice_with_other` | **✅ available** |
-| `detect_ai`           | **✅ automatic** |     | `numerical`                  | **✅ available** |
-| `dict`                | — not yet       |     | `numerical_range`            | **✅ available** |
-| `distribution`        | — not yet       |     | `random`                     | **✅ automatic** |
-| `dropdown`            | — not yet       |     | `rank`                       | — not yet       |
+| `budget`              | — not yet       |     | `interview`                  | — not yet       |
+| `checkbox`            | **✅ available** |     | `likert_five`                | **✅ available** |
+| `checkbox_matrix`     | **✅ available** |     | `linear_scale`               | **✅ available** |
+| `checkbox_with_other` | **✅ available** |     | `list`                       | **✅ available** |
+| `compute`             | **✅ automatic** |     | `matrix`                     | **✅ available** |
+| `date`                | — not yet       |     | `multiple_choice`            | **✅ available** |
+| `date_time`           | — not yet       |     | `multiple_choice_with_other` | **✅ available** |
+| `demand`              | — not yet       |     | `numerical`                  | **✅ available** |
+| `detect_ai`           | **✅ automatic** |     | `numerical_range`            | **✅ available** |
+| `dict`                | — not yet       |     | `random`                     | **✅ automatic** |
+| `distribution`        | — not yet       |     | `rank`                       | — not yet       |
+| `dropdown`            | — not yet       |     | `side_by_side`               | **✅ available** |
 | `edit`                | — not yet       |     | `survey_message`             | **✅ available** |
 | `email`               | **✅ available** |     | `top_k`                      | — not yet       |
 | `file_upload`         | — not yet       |     | `url`                        | **✅ available** |
 | `free_text`           | **✅ available** |     | `yes_no`                     | **✅ available** |
+| `image_generation`    | **✅ automatic** |     |                              |                 |
 
 
 Four results are worth expecting: `checkbox` draws a **Select all** row nothing
